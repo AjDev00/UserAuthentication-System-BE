@@ -81,7 +81,7 @@ class SocialAuthController extends Controller
     //handle callback to the frontend.
     public function handleGoogleCallback(){
     
-        DB::transaction(function () {
+        // DB::transaction(function () {
             
             $googleUser = Socialite::driver('google')->user();
 
@@ -121,12 +121,7 @@ class SocialAuthController extends Controller
             $token = $user->createToken('api_token')->plainTextToken;
             
             //return success message.
-            return response()->json([
-                'status' => true,
-                'message' => 'Callback successfully',
-                'data' => $user,
-                'token' => $token
-            ]);
-        });
+            return redirect("http://localhost:5173/home?token=$token");
+        // });
     }
 }
